@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Демо CRM — Цифровой помощник 365</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a30;--panel2:#192440;--line:#ffffff18;--txt:#f4f7ff;--muted:#a9b5d0;--blue:#77a7ff;--mint:#78e0c0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,Arial,sans-serif}.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}.brand{font-size:20px;font-weight:800}.brand span{color:var(--mint)}a{color:var(--blue)}.notice{padding:13px 16px;border:1px solid #e6b85b66;background:#e6b85b12;border-radius:12px;color:#f3d89b;margin-bottom:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:5px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel h2{font-size:18px;margin:0 0 15px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1528;color:var(--txt);font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid #77a7ff66}.toolbar input{flex:1;min-width:170px}.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,var(--blue),var(--mint));color:#081323;font-weight:800;cursor:pointer}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--txt)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-weight:600}.status{display:inline-block;padding:4px 8px;border-radius:99px;background:#77a7ff20;color:#b8d0ff;font-size:11px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.mini{padding:6px 8px;font-size:11px;border-radius:8px}.formgrid{display:grid;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.empty{padding:25px;text-align:center;color:var(--muted)}.footer{margin-top:22px;color:var(--muted);font-size:12px}.back{display:inline-block;margin-bottom:14px}.toast{min-height:20px;color:var(--mint);font-size:13px;margin-top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:560px){.wrap{padding:15px}.stats{grid-template-columns:1fr}.tablebox{overflow-x:auto}table{min-width:570px}}
+</style></head>
+<body><main class="wrap">
+<a class="back" href="./">← На главную</a>
+<div class="top"><div class="brand">365 <span>Демо CRM</span></div><span class="muted">Тестовый интерфейс · версия 0.1</span></div>
+<div class="notice"><strong>Демонстрационный режим.</strong> Данные сохраняются только в localStorage этого браузера. Не вводите реальные персональные данные клиентов, пароли или платёжные сведения. Это не защищённая серверная CRM и данные не синхронизируются между устройствами.</div>
+<div class="stats">
+<div class="stat"><small>Всего заявок</small><strong id="total">0</strong></div>
+<div class="stat"><small>Новые</small><strong id="fresh">0</strong></div>
+<div class="stat"><small>В работе</small><strong id="working">0</strong></div>
+</div>
+<div class="layout">
+<section class="panel"><h2>Заявки и клиенты</h2>
+<div class="toolbar"><input id="search" placeholder="Поиск по имени или теме..." aria-label="Поиск"><select id="filter" aria-label="Фильтр по статусу"><option value="">Все статусы</option><option>Новая</option><option>В работе</option><option>Завершена</option></select></div>
+<div class="tablebox"><table><thead><tr><th>Клиент / тема</th><th>Контакт (демо)</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="empty" id="empty" hidden>Заявок пока нет. Добавьте тестовую заявку справа.</div>
+</section>
+<section class="panel"><h2>Добавить тестовую заявку</h2>
+<form id="leadForm" class="formgrid">
+<div class="field"><label for="name">Имя или название (пример)</label><input id="name" maxlength="70" required placeholder="Например, ООО Ромашка"></div>
+<div class="field"><label for="contact">Контакт (только вымышленные данные)</label><input id="contact" maxlength="80" placeholder="demo@example.test"></div>
+<div class="field"><label for="topic">Тема обращения</label><textarea id="topic" rows="3" maxlength="300" required placeholder="Что требуется автоматизировать?"></textarea></div>
+<button class="btn" type="submit">Добавить заявку</button>
+</form><div class="toast" id="message" role="status" aria-live="polite"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<button class="btn secondary" id="reset" type="button">Сбросить демо-данные</button>
+<p class="muted" style="font-size:12px">Сброс удалит только демонстрационные записи из этого браузера.</p>
+</section></div>
+<div class="footer">Цифровой помощник 365 · Демонстрация CRM. Для реальной эксплуатации потребуются сервер, авторизация, разграничение доступа, защищённая база данных, резервное копирование и документы по обработке персональных данных.</div>
+</main>
+<script>
+const KEY='dh365_demo_leads_v1';
+const seed=[
+{id:1,name:'ООО Пример',contact:'demo@example.test',topic:'Автоматизировать входящие заявки',status:'Новая'},
+{id:2,name:'Учебный центр Демо',contact:'test@example.test',topic:'Напоминания клиентам о занятиях',status:'В работе'}
+];
+let leads;
+try{leads=JSON.parse(localStorage.getItem(KEY)||'null');if(!Array.isArray(leads))leads=seed}catch{leads=seed}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(leads));render()}
+function render(){
+$('total').textContent=leads.length;
+$('fresh').textContent=leads.filter(x=>x.status==='Новая').length;
+$('working').textContent=leads.filter(x=>x.status==='В работе').length;
+const q=$('search').value.toLowerCase(),f=$('filter').value;
+const filtered=leads.filter(x=>(!f||x.status===f)&&[x.name,x.topic,x.contact].join(' ').toLowerCase().includes(q));
+$('rows').innerHTML=filtered.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong><br><span class="muted">'+esc(x.topic)+'</span></td><td>'+esc(x.contact||'—')+'</td><td><span class="status">'+esc(x.status)+'</span></td><td><div class="row-actions"><button class="btn secondary mini" data-next="'+x.id+'">Статус</button><button class="btn secondary mini" data-del="'+x.id+'">Удалить</button></div></td></tr>').join('');
+$('empty').hidden=filtered.length!==0;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();leads.unshift({id:Date.now(),name:$('name').value.trim(),contact:$('contact').value.trim(),topic:$('topic').value.trim(),status:'Новая'});save();e.target.reset();$('message').textContent='Тестовая заявка добавлена.'});
+$('rows').addEventListener('click',e=>{const n=e.target.dataset.next,d=e.target.dataset.del;if(n){const x=leads.find(x=>x.id===Number(n));const states=['Новая','В работе','Завершена'];x.status=states[(states.indexOf(x.status)+1)%states.length];save()}if(d){leads=leads.filter(x=>x.id!==Number(d));save()}});
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{if(confirm('Удалить все локальные демо-записи и вернуть примеры?')){leads=seed.map(x=>({...x}));save();$('message').textContent='Демо-данные восстановлены.'}});
+render();
+</script></body></html>
