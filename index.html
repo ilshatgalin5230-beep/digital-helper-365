@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Цифровой помощник 365 — автоматизация заявок, клиентов и рабочих процессов для малого бизнеса по подписке.">
+  <meta name="theme-color" content="#10172b">
+  <title>Цифровой помощник 365 — меньше рутины, больше контроля</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a30;--panel2:#17213b;--text:#f4f7ff;--muted:#a9b5d0;--line:rgba(255,255,255,.11);--blue:#77a7ff;--mint:#78e0c0;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#1b2b50 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--mint));display:grid;place-items:center;color:#0b1020;font-weight:900}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:13px;background:linear-gradient(110deg,var(--blue),var(--mint));color:#081323;font-weight:800;border:0;cursor:pointer;box-shadow:0 10px 30px #77a7ff25}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}.hero{padding:94px 0 74px}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid #78e0c055;border-radius:99px;color:var(--mint);font-size:13px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.055em;margin:22px 0}h1 span{background:linear-gradient(100deg,var(--blue),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:19px;color:var(--muted);max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.note{font-size:12px;color:#8997b6}.preview{background:linear-gradient(145deg,#1a2949,#10182c);border:1px solid #ffffff20;border-radius:25px;padding:20px;box-shadow:0 30px 90px #0008;transform:rotate(1deg)}.preview-head{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 18px}.live{font-size:11px;color:var(--mint);background:#78e0c018;padding:6px 9px;border-radius:99px}.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.metric,.task{background:#ffffff09;border:1px solid #ffffff12;border-radius:15px;padding:16px}.metric small,.task small{color:var(--muted)}.metric strong{display:block;font-size:27px;margin-top:5px}.chart{height:100px;display:flex;align-items:end;gap:9px;padding:12px 4px 0}.chart i{display:block;flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(var(--blue),#78e0c055)}.task{margin-top:12px}.taskline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff10;font-size:13px}.taskline:last-child{border:0}.tag{color:var(--mint);font-size:11px}.section{padding:78px 0}.section.alt{background:#ffffff04;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-head{max-width:700px;margin-bottom:34px}.kicker{color:var(--mint);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.13em}h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 14px}.sub{color:var(--muted);font-size:17px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#ffffff09,#ffffff03)}.ico{width:43px;height:43px;border-radius:13px;background:#77a7ff1c;display:grid;place-items:center;font-size:21px}.card h3{margin:17px 0 7px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{border-top:1px solid var(--line);padding:18px 12px 0 0}.num{font-size:13px;color:var(--mint);font-weight:800}.step h3{font-size:17px;margin:9px 0}.step p{font-size:14px;color:var(--muted);margin:0}.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}.price-card{padding:26px;border-radius:20px;border:1px solid var(--line);background:#121a30;display:flex;flex-direction:column}.price-card.featured{border-color:#78e0c080;box-shadow:0 0 0 1px #78e0c022,0 20px 60px #0003}.price{font-size:35px;font-weight:850;letter-spacing:-.04em;margin:12px 0}.price small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.price-card ul{padding-left:19px;color:var(--muted);font-size:14px;flex:1}.price-card li{margin:8px 0}.label{font-size:11px;color:var(--mint);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:34px;border-radius:24px;background:linear-gradient(120deg,#1a2c4d,#13263b);border:1px solid #ffffff18}.contact p{color:var(--muted)}.contact-links{display:flex;flex-direction:column;gap:12px}.contact-links a{padding:14px 16px;border:1px solid #ffffff20;border-radius:13px}.footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.disclaimer{font-size:12px;color:#8492af;margin-top:16px;max-width:800px}
+    @media(max-width:850px){.hero-grid,.contact{grid-template-columns:1fr}.preview{max-width:560px}.grid3{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.pricing{grid-template-columns:1fr}.links{display:none}.hero{padding-top:65px}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,var(--max))}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.nav{height:64px}.nav>.btn{padding:10px 12px;font-size:13px}.hero{padding:55px 0}.section{padding:58px 0}.contact{padding:23px}h1{font-size:43px}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#"><span class="logo">365</span><span>Цифровой помощник</span></a>
+  <nav class="links"><a href="#services">Возможности</a><a href="#how">Как работает</a><a href="#pricing">Тарифы</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="#contacts">Обсудить подключение</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow"><span class="dot"></span> Цифровой офис для малого бизнеса</div>
+    <h1>Меньше рутины.<br><span>Больше контроля.</span></h1>
+    <p class="lead">Объединяем заявки, клиентов, задачи и уведомления в одной понятной системе. Подключение и сопровождение — по ежемесячной подписке.</p>
+    <div class="actions"><a class="btn" href="#contacts">Получить консультацию <span>→</span></a><a class="btn secondary" href="#services">Посмотреть возможности</a></div>
+    <div class="note">Для компаний и команд по всей России · Настройка под ваши процессы</div>
+  </div>
+  <div class="preview" aria-label="Иллюстрация панели управления">
+    <div class="preview-head"><strong>Рабочая панель</strong><span class="live">● Пример интерфейса</span></div>
+    <div class="metric-grid">
+      <div class="metric"><small>Новые обращения</small><strong>24</strong><small>За выбранный период</small></div>
+      <div class="metric"><small>В работе</small><strong>08</strong><small>Требуют внимания</small></div>
+    </div>
+    <div class="task"><small>Динамика обращений · демонстрационные данные</small><div class="chart"><i style="height:34%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:76%"></i><i style="height:61%"></i><i style="height:91%"></i><i style="height:72%"></i><i style="height:100%"></i></div></div>
+    <div class="task"><strong style="font-size:14px">Последние действия</strong><div class="taskline"><span>Новая заявка с сайта</span><span class="tag">Новая</span></div><div class="taskline"><span>Назначен ответственный</span><span class="tag">Готово</span></div><div class="taskline"><span>Напоминание менеджеру</span><span class="tag">Отправлено</span></div></div>
+  </div>
+</div></section>
+<section class="section alt" id="services"><div class="wrap">
+  <div class="section-head"><div class="kicker">Возможности платформы</div><h2>Рабочие процессы — в одном месте</h2><p class="sub">Собираем необходимые инструменты в единый цифровой контур и адаптируем его под задачи вашей компании.</p></div>
+  <div class="grid3">
+    <article class="card"><div class="ico">📥</div><h3>Приём заявок</h3><p>Формы на сайте, единая очередь обращений, источник заявки и история взаимодействия.</p></article>
+    <article class="card"><div class="ico">👥</div><h3>Клиенты и CRM</h3><p>Карточки клиентов, ответственные сотрудники, статусы и история коммуникаций.</p></article>
+    <article class="card"><div class="ico">🔔</div><h3>Уведомления</h3><p>Оповещения о новых обращениях, просроченных задачах и важных изменениях.</p></article>
+    <article class="card"><div class="ico">⚙️</div><h3>Автоматизация</h3><p>Сценарии, которые передают данные между этапами и сокращают ручную работу.</p></article>
+    <article class="card"><div class="ico">✨</div><h3>AI-помощник</h3><p>Ответы на типовые вопросы по согласованной базе знаний и помощь с классификацией обращений.</p></article>
+    <article class="card"><div class="ico">📊</div><h3>Отчёты</h3><p>Сводка по заявкам, скорости обработки, статусам и нагрузке команды.</p></article>
+  </div>
+</div></section>
+<section class="section" id="how"><div class="wrap">
+  <div class="section-head"><div class="kicker">Подключение</div><h2>От знакомства до работающей системы</h2><p class="sub">Сначала разбираемся в процессе, затем настраиваем только те функции, которые действительно нужны.</p></div>
+  <div class="steps">
+    <div class="step"><div class="num">01 / Знакомство</div><h3>Разбираем задачи</h3><p>Определяем, откуда приходят заявки и где теряется время.</p></div>
+    <div class="step"><div class="num">02 / Проектирование</div><h3>Согласуем схему</h3><p>Фиксируем этапы, роли, уведомления и состав тарифа.</p></div>
+    <div class="step"><div class="num">03 / Настройка</div><h3>Подключаем инструменты</h3><p>Настраиваем формы, учёт, автоматизации и тестовые сценарии.</p></div>
+    <div class="step"><div class="num">04 / Сопровождение</div><h3>Улучшаем работу</h3><p>Помогаем команде, следим за работой и развиваем систему.</p></div>
+  </div>
+</div></section>
+<section class="section alt" id="pricing"><div class="wrap">
+  <div class="section-head"><div class="kicker">Прозрачная подписка</div><h2>Выберите уровень автоматизации</h2><p class="sub">Стоимость указана за месяц. Состав работ и подключаемые сторонние сервисы согласуются до начала обслуживания.</p></div>
+  <div class="pricing">
+    <article class="price-card"><div class="label">Для старта</div><h3>Старт</h3><div class="price">3 900 ₽ <small>/ месяц</small></div><ul><li>Одна форма приёма заявок</li><li>Базовый учёт обращений</li><li>Уведомления о новых заявках</li><li>Базовое сопровождение</li></ul><a class="btn secondary" href="#contacts">Обсудить тариф</a></article>
+    <article class="price-card featured"><div class="label">Популярный вариант</div><h3>Бизнес</h3><div class="price">7 900 ₽ <small>/ месяц</small></div><ul><li>Несколько форм и источников</li><li>CRM со статусами и ответственными</li><li>Автоматические напоминания</li><li>Отчётность по обращениям</li><li>Расширенное сопровождение</li></ul><a class="btn" href="#contacts">Обсудить тариф</a></article>
+    <article class="price-card"><div class="label">Для растущих команд</div><h3>Профи</h3><div class="price">14 900 ₽ <small>/ месяц</small></div><ul><li>Расширенные рабочие процессы</li><li>Дополнительные интеграции</li><li>Настройка ролей и маршрутов</li><li>Расширенная аналитика</li><li>Приоритетная поддержка</li></ul><a class="btn secondary" href="#contacts">Обсудить тариф</a></article>
+  </div>
+  <p class="disclaimer">Цены — стартовое коммерческое предложение. Разовая настройка, лицензии и услуги сторонних платформ могут оплачиваться отдельно после согласования. Доступность конкретных функций зависит от выбранных интеграций и технического обследования.</p>
+</div></section>
+<section class="section" id="contacts"><div class="wrap"><div class="contact">
+  <div><div class="kicker">Следующий шаг</div><h2>Расскажите, что хотите автоматизировать</h2><p>Свяжитесь с нами. Обсудим ваши процессы, подберём подходящий тариф и подготовим план подключения.</p><div class="note">Никаких обязательств до согласования состава и стоимости работ.</div></div>
+  <div class="contact-links"><a href="tel:+79625224573">📞 +7 962 522-45-73</a><a href="mailto:granrb@yandex.ru?subject=Цифровой%20помощник%20365">✉ granrb@yandex.ru</a><a href="https://github.com/ilshatgalin5230-beep/digital-helper-365" target="_blank" rel="noopener">⌘ Проект на GitHub</a></div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span>© 2026 Цифровой помощник 365</span><span>Автоматизация малого бизнеса по подписке</span></div><div class="wrap disclaimer">Сайт находится в разработке. Демонстрационная визуализация не является работающей CRM. Онлайн-регистрация, приём заявок, личный кабинет и автоматические списания будут доступны после подключения серверной платформы и необходимых документов.</div></footer>
+</body></html>
